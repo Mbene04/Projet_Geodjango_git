@@ -1,0 +1,19 @@
+ {% extends "base.html" %}
+
+{% block title %}Liste des Etablissements{% endblock %}
+
+{% block content %}
+    
+      <!---Affichage de la liste des etablissements-->
+    <div class="container">
+    <h1>Liste des Etablissements</h1>
+    <ul>    
+
+         {% for etablissement in etablissements %}
+            <a href="{% url 'detail_etablissement' etablissement.id %}">
+                <li>{{ etablissement.nom }} </li>
+            </a>    
+            {% endfor %}
+        </ul>
+        </div>
+{% endblock %}
