@@ -1,9 +1,3 @@
-#installation de GDAL et GEOS pour Django en local sur windows
-GDAL_LIBRARY_PATH = r'C:\Program Files\GDAL\gdal304.dll'
-GEOS_LIBRARY_PATH = r'C:\Program Files\GDAL\geos_c.dll'
-#environment variables pour le chemin de la librairie GDAL 
-os.environ['GDAL_DATA'] = r'C:/OSGeo4W64/share/gdal'
-os.environ['PROJ_LIB'] = r'C:/OSGeo4W64/share/proj'
 
 """
 Django settings for mon_projet_cours project.
@@ -19,7 +13,6 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 
 from pathlib import Path
 import os
-from pathlib import Path
 import environ  
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -27,7 +20,15 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 #Load ENVIRONMENT VARIABLES FROM  .env FILE
 env = environ.Env()
-environ.Env.read_env(BASE_DIR /' .env')
+environ.Env.read_env(BASE_DIR / '.env')
+
+#installation de GDAL et GEOS pour Django en local sur windows
+GDAL_LIBRARY_PATH = r'C:/OSGeo4W/bin/gdal309.dll'
+GEOS_LIBRARY_PATH = r'C:/OSGeo4W/bin/geos_c.dll'
+#environment variables pour le chemin de la librairie GDAL 
+os.environ['GDAL_DATA'] = r'C:/OSGeo4W/share/gdal'
+os.environ['PROJ_LIB'] = r'C:/OSGeo4W/share/proj'
+
 
 
 # Quick-start development settings - unsuitable for production
@@ -52,6 +53,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'django.contrib.gis',#partie geospatiale de Django
+    'django_extensions',
     'mon_application',
     'django_bootstrap5',
 ]
@@ -91,7 +93,7 @@ WSGI_APPLICATION = 'mon_projet_cours.wsgi.application'
 
 DATABASES = {
     'default': {
-        'ENGINE': 'django.contrib.gis.db.backends.postgresql',
+        'ENGINE': 'django.contrib.gis.db.backends.postgis',
         'NAME': env('DB_NAME'),
         'USER': env('DB_USER'),
         'PASSWORD': env('DB_PASSWORD'),
