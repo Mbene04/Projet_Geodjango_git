@@ -7,6 +7,6 @@ urlpatterns = [
     path('',views.home, name='home'),
     path('etablissements/',views.etablissements_list, name='etablissement_liste'),
     path('detail_etablissement/<int:id>/', views.detail_etablissement, name='detail_etablissement'),
-    path('creer_etablissement/', views.creer_etablissement, name='creer_etablissement')
-    
+    path('creer_etablissement/', views.creer_etablissement, name='creer_etablissement'),
+    path('carte/', views.carte, name='carte'),
 ]

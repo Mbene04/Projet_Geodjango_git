@@ -56,6 +56,7 @@ INSTALLED_APPS = [
     'django_extensions',
     'mon_application',
     'django_bootstrap5',
+    'leaflet',
 ]
 
 MIDDLEWARE = [
