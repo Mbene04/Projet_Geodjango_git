@@ -9,4 +9,6 @@ urlpatterns = [
     path('detail_etablissement/<int:id>/', views.detail_etablissement, name='detail_etablissement'),
     path('creer_etablissement/', views.creer_etablissement, name='creer_etablissement'),
     path('carte/', views.carte, name='carte'),
+    path('geojson_etalissement/', views.geojson_data, name='geojson_data'),
+    path('communes/', views.communes_geojson, name='communes_geojson'),
 ]
